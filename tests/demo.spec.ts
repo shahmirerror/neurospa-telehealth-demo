@@ -32,6 +32,13 @@ test("booking to reset", async ({ page: p }) => {
     if (m.type() === "error") errors.push(m.text());
   });
   await route(p, "/");
+  await expect
+    .poll(() =>
+      p
+        .locator("main img")
+        .evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
   const baseline = await state(p);
   await click(p, "Next dates");
   await click(p, "Previous dates");

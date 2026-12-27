@@ -156,7 +156,7 @@ export default function Home() {
           src="/coast.webp"
           fill
           preload
-          sizes="100vw"
+          unoptimized
           className="object-cover"
         />
         <div className="wrap heroInner">
